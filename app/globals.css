@@ -25,19 +25,26 @@
 .delete-list:hover { color:#fff; }
 .delete-list:disabled { opacity:.5; cursor:wait; }
 
-/* Supplied Valorant character artwork */
-.valorant-art{height:570px;transform:none;display:block;padding:28px 0 42px;isolation:isolate}
-.valorant-art:before{display:none}
-.agent-stage{position:relative;width:100%;min-width:0;height:100%;overflow:hidden;background:linear-gradient(115deg,#f3e8db,#eef4f1 60%,#cde9e8);clip-path:polygon(10% 0,100% 0,100% 90%,90% 100%,0 100%,0 10%);border-bottom:5px solid #ff4655}
-.agent-stage:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 47%,#ff465530 47% 48%,transparent 48%),repeating-linear-gradient(0deg,transparent 0 48px,#0f192308 49px 50px)}
-.stage-word{position:absolute;top:21px;left:13%;font:800 clamp(26px,3.8vw,52px) Manrope,sans-serif;letter-spacing:-.06em;color:#0f192319}
-.agent-image{position:absolute;display:block;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
-.phoenix-image{height:88%;width:57%;left:-1%;bottom:27px;object-position:center bottom;z-index:1;transform:rotate(-3deg)}
-.jett-image{height:91%;width:66%;right:-6%;bottom:26px;object-position:center bottom;z-index:2;transform:rotate(3deg)}
-.agent-tags{position:absolute;z-index:3;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:15px 20px;background:#0f1923;color:#fff;font:800 16px Manrope,sans-serif;letter-spacing:.08em}
-.agent-tags span:last-child{text-align:right;color:#80edf0}
-.agent-tags small{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;margin-top:3px;color:#a6bbc5}
-.event-badge{position:absolute;z-index:4;right:-10px;top:13px;background:#ff4655;padding:11px 16px;font-size:11px;font-weight:800;letter-spacing:.1em;transform:rotate(3deg)}
-.valorant-caption{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#89e2e8;font-size:12px;letter-spacing:.12em}
-@media(max-width:720px){.valorant-art{height:470px;width:min(460px,100%);margin:0 auto;transform:none;padding-top:24px}.event-badge{right:0}.stage-word{font-size:41px}.hero{gap:5px}}
-@media(max-width:420px){.valorant-art{height:400px;margin:0 auto;transform:none}.agent-tags{padding:12px;font-size:14px}.event-badge{font-size:10px}.stage-word{font-size:34px}}
+/* Characters are decorative scenery; content stays in the center. */
+main{position:relative;isolation:isolate;overflow:clip}
+.hero{display:flex;justify-content:center;text-align:center;min-height:660px;padding-block:64px 90px}
+.hero-copy{position:relative;z-index:2;max-width:660px;margin:auto}
+.hero h1{font-size:clamp(42px,5.2vw,72px)}
+.hero p{margin-inline:auto;max-width:530px}
+.hero .eyebrow,.hero-actions,.hero-proof{justify-content:center}
+.edge-agents{position:absolute;inset:0 0 auto;height:850px;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(110deg,#10192b,#182a46 60%,#0d1629);mask-image:linear-gradient(#000 75%,transparent)}
+.edge-agent{position:absolute;top:125px;width:clamp(270px,30vw,490px);height:620px;background:#1a2a43;--aura:#f47e45;--glow:#f7b981}
+.edge-phoenix{left:clamp(-100px,-5vw,-25px)}
+.edge-jett{right:clamp(-100px,-5vw,-25px);--aura:#66e8f4;--glow:#bedfe8}
+.edge-agent img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.2) saturate(.8);opacity:.85;mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 73%,transparent 100%)}
+.edge-phoenix{mask-image:radial-gradient(ellipse at 10% 45%,#000 35%,transparent 73%)}
+.edge-jett{mask-image:radial-gradient(ellipse at 90% 45%,#000 35%,transparent 73%)}
+.agent-aura{position:absolute;inset:0 -10%;background:radial-gradient(ellipse at 50% 45%,var(--glow),var(--aura) 24%,transparent 68%);opacity:.42;filter:blur(30px);animation:aura-breathe 7s ease-in-out infinite alternate}
+.agent-particles{position:absolute;inset:0;background-image:radial-gradient(circle,var(--aura) 1px,transparent 2px),radial-gradient(circle,var(--glow) 1px,transparent 2px);background-size:73px 109px,127px 83px;opacity:.5;mask-image:radial-gradient(ellipse,#000,transparent 68%);animation:particles-drift 12s linear infinite}
+.edge-jett .agent-aura{animation-delay:-3s}
+.edge-jett .agent-particles{transform:rotate(-18deg)}
+@keyframes aura-breathe{to{opacity:.6;transform:scale(1.08)}}
+@keyframes particles-drift{to{background-position:30px -109px,-20px -83px}}
+@media(max-width:1050px){.hero-copy{max-width:570px}.edge-agent{opacity:.65;width:340px}.edge-phoenix{left:-100px}.edge-jett{right:-100px}}
+@media(max-width:720px){.hero{min-height:660px;padding:70px 0 90px}.hero-copy{max-width:510px}.hero h1{font-size:clamp(39px,10.5vw,62px)}.edge-agents{height:850px}.edge-agent{top:200px;width:290px;height:560px;opacity:.4}.edge-phoenix{left:-140px}.edge-jett{right:-140px}.hero-copy{background:radial-gradient(ellipse,#0d1324c9,transparent 72%)}}
+@media(prefers-reduced-motion:reduce){.agent-aura,.agent-particles{animation:none}}

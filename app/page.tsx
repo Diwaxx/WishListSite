@@ -103,6 +103,7 @@ export default function Home() {
   return (
     <main>
       <div className="winter-sky" aria-hidden="true"><div className="starfield" /><div className="moon" /><div className="hill hill-back" /><div className="hill hill-front" /><div className="pine pine-one">♠</div><div className="pine pine-two">♠</div><div className="pine pine-three">♠</div></div>
+      <div className="edge-agents" aria-hidden="true"><div className="edge-agent edge-phoenix"><span className="agent-aura" /><img src="agents/phoenix.png" alt="" width={335} height={597} /><span className="agent-particles" /></div><div className="edge-agent edge-jett"><span className="agent-aura" /><img src="agents/jett.png" alt="" width={446} height={686} /><span className="agent-particles" /></div></div>
       <header className="site-header shell">
         <a className="brand" href="#top" aria-label="Wishlist Arena, наверх"><span className="brand-icon"><Gift size={23} strokeWidth={1.8} /></span><span>WISHLIST<span className="brand-accent">ARENA // NEW YEAR</span></span></a>
         <nav className={menu ? "nav nav-open" : "nav"} aria-label="Основная навигация">
@@ -121,15 +122,7 @@ export default function Home() {
           <div className="hero-actions"><button className="button button-primary" type="button" onClick={() => setModal(true)}><Plus size={19} /> Создать вишлист</button><a className="button button-ghost" href="#wishlists">Смотреть команду <ArrowUpRight size={18} /></a></div>
           <div className="hero-proof"><span className="proof-icons"><span>✦</span><span>❄</span><span>♥</span></span><span>Открытые списки для всей команды<br />и праздничные идеи для подарков</span></div>
         </div>
-        <div className="hero-art valorant-art" aria-label="Джетт и Феникс из Valorant">
-          <div className="agent-stage"><span className="stage-word" aria-hidden="true">VALORANT</span>
-            <img className="agent-image phoenix-image" src="agents/phoenix.png" alt="Феникс из Valorant с огненным шаром" width={335} height={597} />
-            <img className="agent-image jett-image" src="agents/jett.png" alt="Джетт из Valorant с парящими клинками" width={446} height={686} />
-            <div className="agent-tags"><span>PHOENIX <small>DUELIST / FIRE</small></span><span>JETT <small>DUELIST / WIND</small></span></div>
-          </div>
-          <span className="event-badge">❄ WINTER PROTOCOL / 2027</span>
-          <span className="valorant-caption">Твоя команда. Твои желания.</span>
-        </div>
+
       </section>
 
       <section className="steps-wrap" id="how"><div className="shell steps"><div className="step"><span className="step-icon">✎</span><div><h3>Создай профиль</h3><p>Добавь своё имя, желания и ссылки на подарки.</p></div></div><span className="step-divider" /><div className="step"><span className="step-icon">✧</span><div><h3>Покажи команде</h3><p>Все вишлисты видны каждому, кто заходит на сайт.</p></div></div><span className="step-divider" /><div className="step"><span className="step-icon">♥</span><div><h3>Сделай подарок</h3><p>Выбери идею из списка и устрой маленькое чудо.</p></div></div></div></section>
