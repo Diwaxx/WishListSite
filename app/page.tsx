@@ -27,6 +27,21 @@ export default function Home() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deleteError, setDeleteError] = useState("");
+
+  async function deleteList(list: Wishlist) {
+    if (!window.confirm(`Удалить вишлист «${list.name}» и все желания в нём? Восстановить его не получится.`)) return;
+    setDeletingId(list.id); setDeleteError("");
+    try {
+      const response = await fetch(`${apiUrl()}?id=${encodeURIComponent(list.id)}`, { method: "DELETE" });
+      if (!response.ok && response.status !== 404) throw new Error();
+      setLists((current) => current.filter((item) => item.id !== list.id));
+      setOpenId((current) => current === list.id ? null : current);
+    } catch { setDeleteError("Не удалось удалить вишлист. Проверьте соединение и попробуйте ещё раз."); }
+    finally { setDeletingId(null); }
+  }
+
   async function loadLists() {
     setLoadError("");
     try {
@@ -120,12 +135,14 @@ export default function Home() {
       <section className="wishlists-section shell" id="wishlists">
         <div className="section-heading"><div><div className="section-kicker">✦ SQUAD WISHLISTS ✦</div><h2>Вишлисты команды</h2><p>Смотри желания друзей по Valorant и CS2. Идеальный подарок уже ждёт тебя в лобби.</p></div><div className="section-count"><strong>{lists.length}</strong><span>игроков<br />в лобби</span></div></div>
         <div className="list-toolbar"><label className="search-box"><Search size={20} /><span className="sr-only">Поиск по имени или желанию</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Найти имя или желание..." /></label><span className="wishes-total"><Heart size={16} /> {wishCount} желаний</span></div>
+        {deleteError && <div className="message error-message" role="alert">{deleteError}</div>}
         {loadError && <div className="message error-message" role="alert">{loadError} <button type="button" onClick={() => { setLoading(true); void loadLists(); }}>Повторить</button> <a href={primarySite} target="_blank" rel="noopener noreferrer">Открыть общие вишлисты</a></div>}
         {loading ? <div className="empty-state"><span className="empty-icon">✦</span><p>Открываем письма...</p></div> : filtered.length ? <div className="cards-grid">{filtered.map((list, index) => <article className="wishlist-card" id={`list-${list.id}`} key={list.id}>
           <div className="card-top"><div className={`avatar avatar-${index % 4}`}>{list.name.slice(0, 1).toLocaleUpperCase("ru")}</div><span className="card-label">НОВОГОДНИЙ ВИШЛИСТ</span><span className="card-spark">✳</span></div>
           <h3>{list.name}</h3><p className="card-note">{list.note || "Мои новогодние желания ✨"}</p>
           <div className="card-wish-preview"><Gift size={18} /><span>{list.wishes.length} {list.wishes.length === 1 ? "желание" : list.wishes.length < 5 ? "желания" : "желаний"}</span><span className="preview-dot">·</span><span>{list.wishes[0]?.title}</span></div>
           <div className="card-footer"><button type="button" onClick={() => setOpenId(openId === list.id ? null : list.id)} aria-expanded={openId === list.id}>Смотреть желания <ChevronDown className={openId === list.id ? "rotated" : ""} size={18} /></button><button type="button" className="share-button" onClick={() => void copyLink(list.id)} aria-label={`Скопировать ссылку на вишлист ${list.name}`}>{copiedId === list.id ? <Check size={18} /> : <Link2 size={18} />}</button></div>
+          <button type="button" className="delete-list" disabled={deletingId !== null} onClick={() => void deleteList(list)} aria-label={`Удалить вишлист ${list.name}`}><Trash2 size={16} /> {deletingId === list.id ? "Удаляем..." : "Удалить вишлист"}</button>
           {openId === list.id && <div className="wish-details">{list.wishes.map((wish) => <div className="wish-row" key={wish.id}><span className="wish-bullet">✦</span><div><strong>{wish.title}</strong>{wish.details && <p>{wish.details}</p>}{wish.url && <a href={wish.url} target="_blank" rel="noopener noreferrer">Ссылка на подарок <ArrowUpRight size={14} /></a>}</div></div>)}</div>}
         </article>)}</div> : <div className="empty-state"><span className="empty-icon">✉</span><h3>{query ? "Таких писем пока нет" : "Лобби ждёт первый вишлист"}</h3><p>{query ? "Попробуй другое имя или желание." : "Заходи первым и расскажи команде о своих желаниях."}</p>{!query && <button className="button button-primary" type="button" onClick={() => setModal(true)}>Создать первый вишлист</button>}</div>}
       </section>

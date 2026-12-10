@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 
 const cors = {
   "Access-Control-Allow-Origin": "https://diwaxx.github.io",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
@@ -56,5 +56,23 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Could not save wishlist", error);
     return Response.json({ error: "Не удалось сохранить вишлист. Попробуйте ещё раз." }, { status: 500, headers: cors });
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    const id = new URL(request.url).searchParams.get("id");
+    if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return Response.json({ error: "Некорректный вишлист." }, { status: 400, headers: cors });
+    const db = env.DB;
+    if (!db) throw new Error("Database unavailable");
+    const results = await db.batch([
+      db.prepare("DELETE FROM wishes WHERE wishlist_id = ?").bind(id),
+      db.prepare("DELETE FROM wishlists WHERE id = ?").bind(id),
+    ]);
+    if (!results[1].meta.changes) return Response.json({ error: "Вишлист уже удалён." }, { status: 404, headers: cors });
+    return Response.json({ deleted: true }, { headers: cors });
+  } catch (error) {
+    console.error("Could not delete wishlist", error);
+    return Response.json({ error: "Не удалось удалить вишлист. Попробуйте ещё раз." }, { status: 500, headers: cors });
   }
 }
