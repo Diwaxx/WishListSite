@@ -115,25 +115,27 @@ export default function Home() {
 
       <section className="hero shell" id="top">
         <div className="hero-copy">
-          <div className="eyebrow"><Sparkles size={14} /> VALORANT × CS2 · NEW YEAR EVENT</div>
+          <div className="eyebrow"><Sparkles size={14} /> VALORANT · WINTER WISHLIST</div>
           <h1>Собери свой<br /><em>вишлист.</em><br />Выиграй праздник.</h1>
           <p>Залетай в новогоднее лобби: добавь желания под своим ником и посмотри, о каких подарках мечтает твоя команда.</p>
           <div className="hero-actions"><button className="button button-primary" type="button" onClick={() => setModal(true)}><Plus size={19} /> Создать вишлист</button><a className="button button-ghost" href="#wishlists">Смотреть команду <ArrowUpRight size={18} /></a></div>
           <div className="hero-proof"><span className="proof-icons"><span>✦</span><span>❄</span><span>♥</span></span><span>Открытые списки для всей команды<br />и праздничные идеи для подарков</span></div>
         </div>
-        <div className="hero-art arena-art" aria-label="Новогоднее игровое лобби в аниме стиле" role="img">
-          <span className="arena-ring"/><span className="arena-crosshair">✳</span><span className="arena-year">2027</span>
-          <div className="agent agent-one"><span className="agent-hair"/><span className="agent-face"/><span className="agent-body"/><span className="agent-name">JETT / VALORANT</span></div>
-          <div className="agent agent-two"><span className="agent-hair"/><span className="agent-face"/><span className="agent-body"/><span className="agent-name">CT / CS2</span></div>
-          <div className="agent agent-three"><span className="agent-hair"/><span className="agent-face"/><span className="agent-body"/><span className="agent-name">PHOENIX / VALORANT</span></div>
-          <span className="arena-sticker">GG · С НОВЫМ ГОДОМ</span><span className="art-caption">your squad, your wishes</span>
+        <div className="hero-art valorant-art" aria-label="Джетт и Феникс из Valorant">
+          <div className="agent-stage"><span className="stage-word" aria-hidden="true">VALORANT</span>
+            <img className="agent-image phoenix-image" src="agents/phoenix.png" alt="Феникс из Valorant с огненным шаром" width={335} height={597} />
+            <img className="agent-image jett-image" src="agents/jett.png" alt="Джетт из Valorant с парящими клинками" width={446} height={686} />
+            <div className="agent-tags"><span>PHOENIX <small>DUELIST / FIRE</small></span><span>JETT <small>DUELIST / WIND</small></span></div>
+          </div>
+          <span className="event-badge">❄ WINTER PROTOCOL / 2027</span>
+          <span className="valorant-caption">Твоя команда. Твои желания.</span>
         </div>
       </section>
 
       <section className="steps-wrap" id="how"><div className="shell steps"><div className="step"><span className="step-icon">✎</span><div><h3>Создай профиль</h3><p>Добавь своё имя, желания и ссылки на подарки.</p></div></div><span className="step-divider" /><div className="step"><span className="step-icon">✧</span><div><h3>Покажи команде</h3><p>Все вишлисты видны каждому, кто заходит на сайт.</p></div></div><span className="step-divider" /><div className="step"><span className="step-icon">♥</span><div><h3>Сделай подарок</h3><p>Выбери идею из списка и устрой маленькое чудо.</p></div></div></div></section>
 
       <section className="wishlists-section shell" id="wishlists">
-        <div className="section-heading"><div><div className="section-kicker">✦ SQUAD WISHLISTS ✦</div><h2>Вишлисты команды</h2><p>Смотри желания друзей по Valorant и CS2. Идеальный подарок уже ждёт тебя в лобби.</p></div><div className="section-count"><strong>{lists.length}</strong><span>игроков<br />в лобби</span></div></div>
+        <div className="section-heading"><div><div className="section-kicker">✦ SQUAD WISHLISTS ✦</div><h2>Вишлисты команды</h2><p>Смотри желания своей команды. Идеальный подарок уже ждёт тебя в лобби.</p></div><div className="section-count"><strong>{lists.length}</strong><span>игроков<br />в лобби</span></div></div>
         <div className="list-toolbar"><label className="search-box"><Search size={20} /><span className="sr-only">Поиск по имени или желанию</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Найти имя или желание..." /></label><span className="wishes-total"><Heart size={16} /> {wishCount} желаний</span></div>
         {deleteError && <div className="message error-message" role="alert">{deleteError}</div>}
         {loadError && <div className="message error-message" role="alert">{loadError} <button type="button" onClick={() => { setLoading(true); void loadLists(); }}>Повторить</button> <a href={primarySite} target="_blank" rel="noopener noreferrer">Открыть общие вишлисты</a></div>}
