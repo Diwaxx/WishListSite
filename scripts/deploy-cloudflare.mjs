@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 process.chdir(root);
-const cli = path.join(root, 'node_modules/wrangler/bin/wrangler.js');
+const cli = process.env.WISHLIST_WRANGLER_CLI || path.join(root, 'node_modules/wrangler/bin/wrangler.js');
 function wrangler(args, capture = false) {
   const result = spawnSync(process.execPath, [cli, ...args], { cwd: root, encoding: 'utf8', stdio: capture ? ['ignore','pipe','inherit'] : 'inherit' });
   if (result.status !== 0) throw new Error(`Wrangler failed: ${args.slice(0,2).join(' ')}`);
@@ -18,8 +18,10 @@ if (!database) {
   database = JSON.parse(wrangler(['d1', 'list', '--json'], true)).find(item => item.name === databaseName);
 }
 if (!database?.uuid) throw new Error('D1 database ID not found');
-const build = spawnSync(process.execPath, ['scripts/run-framework.mjs', 'build'], {cwd:root, stdio:'inherit'});
-if (build.status !== 0) throw new Error('Build failed');
+if (process.env.WISHLIST_USE_EXISTING_BUILD !== '1') {
+  const build = spawnSync(process.execPath, ['scripts/run-framework.mjs', 'build'], {cwd:root, stdio:'inherit'});
+  if (build.status !== 0) throw new Error('Build failed');
+}
 mkdirSync('outputs', {recursive:true});
 const config = JSON.parse(readFileSync('dist/server/wrangler.json', 'utf8'));
 config.name = 'new-year-wishes';
