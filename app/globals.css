@@ -28,7 +28,7 @@
 /* Supplied Valorant character artwork */
 .valorant-art{height:570px;transform:none;display:block;padding:28px 0 42px;isolation:isolate}
 .valorant-art:before{display:none}
-.agent-stage{position:relative;height:100%;overflow:hidden;background:linear-gradient(115deg,#f3e8db,#eef4f1 60%,#cde9e8);clip-path:polygon(10% 0,100% 0,100% 90%,90% 100%,0 100%,0 10%);border-bottom:5px solid #ff4655}
+.agent-stage{position:relative;width:100%;min-width:0;height:100%;overflow:hidden;background:linear-gradient(115deg,#f3e8db,#eef4f1 60%,#cde9e8);clip-path:polygon(10% 0,100% 0,100% 90%,90% 100%,0 100%,0 10%);border-bottom:5px solid #ff4655}
 .agent-stage:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 47%,#ff465530 47% 48%,transparent 48%),repeating-linear-gradient(0deg,transparent 0 48px,#0f192308 49px 50px)}
 .stage-word{position:absolute;top:21px;left:13%;font:800 clamp(26px,3.8vw,52px) Manrope,sans-serif;letter-spacing:-.06em;color:#0f192319}
 .agent-image{position:absolute;display:block;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
